@@ -1,0 +1,441 @@
+/* ==================================================================
+   YIN ZHANG — RESEARCH PROFILE
+   Technical / Research design language: monochrome, metadata as
+   design material, structure over decoration. See DESIGN.md and
+   skeletons/technical-research/DESIGN_LANGUAGE.md.
+
+   File map:
+   1. Design tokens (colour, type, spacing)
+   2. Reset / base
+   3. Typography
+   4. Site header + hero
+   5. Main content (single centred column)
+   6. Section / list patterns (publications, threads, practice)
+   7. Profile / footer
+   8. Responsive (mobile) rules
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   1. DESIGN TOKENS
+   Pure monochrome per DESIGN.md §9 — no accent hue, only grey
+   steps. Change these to restyle the whole site.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #fafafa;
+  --ink: #111111;
+  --ink-quiet: #555555;
+  --line: #dcdcdc;
+  --line-strong: #111111;
+
+  /* Space Grotesk + Space Mono: a matched pairing from the same type
+     family (loaded in index.html <head>), chosen for a more
+     architectural/technical character than a system sans — still
+     exactly 2 typefaces total, per DESIGN.md §13. System fallbacks
+     cover the brief moment before the webfont loads, or if it fails. */
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Consolas, "Courier New", monospace;
+
+  --content-max: 760px;
+  --gutter: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* ------------------------------------------------------------------
+   2. RESET / BASE
+   ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+/* ------------------------------------------------------------------
+   3. TYPOGRAPHY
+   Two typefaces only: sans for headings/body, mono for all
+   metadata (years, venues, roles, labels). DESIGN.md §8.
+   ------------------------------------------------------------------ */
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+
+.mono { font-family: var(--font-mono); }
+
+/* ------------------------------------------------------------------
+   4. SITE HEADER + HERO
+   ------------------------------------------------------------------ */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1.25rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+.site-header__label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.site-header__nav { display: flex; gap: 1.5rem; }
+
+.site-header__nav a {
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--ink-quiet);
+}
+.site-header__nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Set by script.js's scrollspy: marks which section the visitor is
+   currently reading — real wayfinding information, not a
+   decorative highlight. */
+.site-header__nav a.is-active {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Sized deliberately larger than any other type on the page — the
+   hero is meant to visibly dominate the first screen (DESIGN.md §7:
+   "name/typography + short statement" should dominate), not sit at
+   a scale close to the section headings below it. */
+.hero {
+  padding: clamp(4rem, 14vw, 8rem) var(--gutter) clamp(3rem, 8vw, 5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero__name {
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 1;
+  /* Space Grotesk reads well tracked tight at display size — this is
+     the one place on the page the typeface is allowed to be the
+     whole point. */
+  letter-spacing: -0.03em;
+}
+
+.hero__role {
+  margin-top: 1.25rem;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 500;
+  color: var(--ink-quiet);
+}
+
+.hero__statement {
+  margin-top: 2rem;
+  max-width: 44rem;
+  font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+  line-height: 1.4;
+}
+
+/* Contact/profile links, icon + label. A single monochrome row —
+   the icons are small hand-drawn line marks in the page's own ink
+   colour (see index.html), never brand colours, so five different
+   services don't reintroduce colour into a page that deliberately
+   has none (DESIGN.md §9). */
+.hero__links {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+.hero__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-quiet);
+  text-decoration: none;
+}
+.hero__links a:hover { color: var(--ink); }
+.hero__links .icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------------
+   5. MAIN CONTENT
+   A single centred column (the site previously ran a persistent
+   metadata rail alongside it; that has been removed at the user's
+   request, so each entry's year/venue/role now lives only in its
+   own inline metadata line — see .meta-inline below).
+   ------------------------------------------------------------------ */
+main {
+  max-width: calc(var(--content-max) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 4rem;
+}
+
+/* Inline metadata line: the entry's year/venue/role/ref, shown at
+   every screen width now that there is no side rail to carry it. */
+.meta-inline {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-quiet);
+  margin-bottom: 0.35rem;
+}
+
+/* ------------------------------------------------------------------
+   6. SECTIONS / LISTS
+   ------------------------------------------------------------------ */
+.section {
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.section:last-child { border-bottom: none; }
+
+.section__heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  margin-bottom: 2rem;
+}
+
+.section__index {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--ink-quiet);
+}
+
+.bio {
+  max-width: 42rem;
+  font-size: 1.05rem;
+}
+
+/* Publications ----------------------------------------------------- */
+.pub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: none;
+}
+
+.pub {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.5rem 1rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+.pub:first-child { border-top: none; }
+
+.pub__index {
+  font-family: var(--font-mono);
+  color: var(--ink-quiet);
+  font-size: 0.9rem;
+}
+
+.pub__title { font-size: 1.05rem; line-height: 1.35; }
+
+.pub__authors {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-quiet);
+}
+
+/* auto-fit: a single figure fills the row; two figures (as in the
+   flagship entry above) sit side by side. */
+.pub__figures {
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+.pub__figures img {
+  border: 1px solid var(--line);
+  width: 100%;
+  height: auto;
+}
+.pub__figures figcaption {
+  grid-column: 1 / -1;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-quiet);
+  margin-top: 0.25rem;
+}
+
+.pub-more {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.pub-more summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-quiet);
+}
+.pub-more__list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  font-size: 0.9rem;
+  color: var(--ink-quiet);
+}
+.pub-more__list li {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.pub-more__list li:first-child { border-top: none; }
+.pub-more__list .meta-inline { display: block; font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 0.2rem; }
+/* Only titles with a real DOI in the CV are linked (see index.html) —
+   styled quietly like the other link lists, not called out further. */
+.pub-more__list a { text-decoration: none; border-bottom: 1px solid var(--line); }
+.pub-more__list a:hover { border-bottom-color: var(--ink); }
+
+/* Research threads --------------------------------------------------*/
+.thread-list { list-style: none; margin: 0; padding: 0; }
+
+.thread {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+.thread:first-child { border-top: none; }
+
+.thread__title { font-size: 1.05rem; margin-top: 0.25rem; }
+.thread__detail { margin: 0.4rem 0 0; color: var(--ink-quiet); font-size: 0.95rem; }
+
+/* Built & exhibition — looser, image-led register (Architecture/
+   Minimal secondary influence, DESIGN.md §4). Deliberately *not*
+   styled like the citation-rule rhythm of .pub/.thread above: no
+   border-top rules between entries, more vertical air, and a larger
+   title — so this section reads as a shift in register (built
+   practice) rather than one more index in the same list system. --*/
+.practice-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3rem;
+}
+
+.practice__title { font-size: 1.3rem; margin-top: 0.35rem; }
+.practice__detail { margin: 0.6rem 0 0; color: var(--ink-quiet); max-width: 38rem; }
+
+.practice__placeholder {
+  margin-top: 1rem;
+  padding: 3rem 2rem;
+  border: 1px dashed var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-quiet);
+  text-align: center;
+}
+
+/* Reveal-on-scroll (set by script.js) ------------------------------
+   Each publication / thread / practice entry starts faded and
+   settles into place as it enters the viewport. The point is to
+   make the page's own structure visible one rule-based unit at a
+   time — consistent with "make structure visible" in
+   DESIGN_LANGUAGE.md — not to add motion for its own sake, so it is
+   a small, single, one-shot transition (no looping, no bounce) and
+   is fully disabled for anyone who has asked for reduced motion. */
+.pub, .thread, .practice {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.pub.is-visible, .thread.is-visible, .practice.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pub, .thread, .practice { opacity: 1; transform: none; transition: none; }
+}
+
+/* ------------------------------------------------------------------
+   7. PROFILE / FOOTER CONTENT
+   ------------------------------------------------------------------ */
+.section--quiet { color: var(--ink); }
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.profile-block__heading {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-quiet);
+  margin-bottom: 0.75rem;
+}
+
+.quiet-list { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
+.quiet-list li { padding: 0.4rem 0; border-top: 1px solid var(--line); }
+.quiet-list li:first-child { border-top: none; }
+.quiet-list .meta-inline { display: inline; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-quiet); margin-right: 0.4rem; }
+
+/* Plain mono list, slash-separated inline — deliberately not styled
+   as bordered "pill" tags (AI_SLOP_CHECKLIST warns against pills
+   used as decoration; a flat run-on line keeps this a metadata
+   line rather than a row of skill badges). */
+.tag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+.tag-list li { display: inline; }
+.tag-list li:not(:last-child)::after { content: " / "; color: var(--ink-quiet); }
+
+.site-footer {
+  padding: 1.5rem var(--gutter);
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--ink-quiet);
+}
+
+/* ------------------------------------------------------------------
+   8. RESPONSIVE (MOBILE)
+   ------------------------------------------------------------------ */
+@media (max-width: 800px) {
+  main { padding: 1.5rem 1.25rem 3rem; }
+  .pub { grid-template-columns: 2rem 1fr; }
+  .pub__figures { grid-template-columns: 1fr; }
+  .site-header { padding: 1rem 1.25rem; }
+  .site-header__nav { gap: 1rem; flex-wrap: wrap; }
+  .hero { padding: 2.5rem 1.25rem 2rem; }
+}
+
+@media (max-width: 480px) {
+  .site-header { flex-direction: column; align-items: flex-start; }
+}

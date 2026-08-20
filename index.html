@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yin Zhang — Research Profile</title>
+<meta name="description" content="Yin Zhang, PhD Student, Department of Architecture, National University of Singapore. AI-driven generative design for circular cities.">
+<!--
+  Typefaces (2 total, per DESIGN.md §13): Space Grotesk for
+  headings/body, Space Mono for all metadata (years, venues, roles,
+  labels). The two are a deliberate, matched pairing from the same
+  type family — chosen for a more architectural/technical character
+  than a system sans, while still staying inside the site's 2-typeface
+  limit. See the --font-sans / --font-mono tokens in style.css.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================================================
+     SITE HEADER
+     Small fixed-position label + anchor nav. Kept deliberately
+     quiet: no logo, no dropdowns (see DESIGN.md refs 1 & 2).
+     ============================================================ -->
+<header class="site-header">
+  <div class="site-header__label">YIN ZHANG / 2026</div>
+  <nav class="site-header__nav" aria-label="Section navigation">
+    <a href="#publications">Publications</a>
+    <a href="#research">Research</a>
+    <a href="#practice">Practice</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<!-- ============================================================
+     HERO
+     Name + statement lead the page — no photo, no hero image.
+     This is a deliberate choice from DESIGN.md §7: identity comes
+     from typography and the research statement, not imagery.
+     ============================================================ -->
+<section class="hero">
+  <h1 class="hero__name">Yin Zhang</h1>
+  <p class="hero__role">
+    PhD Student, Department of Architecture, National University of Singapore<br>
+    Creative Data Critical Design Lab (CDCD)
+  </p>
+  <p class="hero__statement">
+    AI-driven generative design for circular cities, through architectural
+    layout generation and urban regeneration using spatial intelligence, deep
+    learning, and rule-based methods.
+  </p>
+
+  <!-- Contact/profile links, icon + label — the row convention used
+       by personal research sites (see DESIGN.md Reference 2). Icons
+       are small hand-drawn line marks in the page's own ink colour,
+       not brand logos, so they stay inside the monochrome/no-accent
+       rule in DESIGN.md §9 rather than importing five different
+       brand colours. -->
+  <ul class="hero__links">
+    <li>
+      <a href="mailto:zhangyin@u.nus.edu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 6.5L20.5 6"/></svg>
+        <span>Email</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.linkedin.com/in/yin-zhang-b10527326/" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="7.5" cy="7.2" r="1" fill="currentColor" stroke="none"/><line x1="7.5" y1="10.5" x2="7.5" y2="17"/><path d="M11.5 17v-4a2.2 2.2 0 0 1 4.4 0v4"/><line x1="11.5" y1="10.5" x2="11.5" y2="17"/></svg>
+        <span>LinkedIn</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.researchgate.net/profile/Yin-Zhang-113?ev=hdr_xprf" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>
+        <span>ResearchGate</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://scholar.google.com/citations?user=qu-u2WUAAAAJ&hl=zh-CN" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9L12 4l10 5-10 5L2 9z"/><path d="M6.5 11.3V16c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4.7"/><line x1="20" y1="9" x2="20" y2="15.5"/></svg>
+        <span>Google Scholar</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://cdcd.ch/" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><line x1="7.3" y1="7.3" x2="10.9" y2="16"/><line x1="16.7" y1="7.3" x2="13.1" y2="16"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
+        <span>CDCD Lab</span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<!-- ============================================================
+     MAIN CONTENT
+     Each entry still carries its year/venue/role as a visible
+     inline metadata line (.meta-inline, directly below its title) —
+     the page previously also mirrored this in a persistent side
+     rail; that rail has been removed, so this inline line is now
+     the only copy and is shown at every screen width.
+     ============================================================ -->
+<main id="main">
+
+    <!-- ========================================================
+         ABOUT
+         ======================================================== -->
+    <section id="about" class="section">
+      <h2 class="section__heading"><span class="section__index">00</span> About</h2>
+      <p class="bio">
+        Hi, I'm Yin Zhang, a PhD student in the Department of Architecture at
+        the National University of Singapore, working with Prof. Rudi Stouffs
+        and Prof. Frederick Chando Kim. My research sits between parametric
+        design, form generation, and performance-driven design optimization,
+        currently focused on climate-adaptive renovation of ageing residential
+        stock across building and urban scales, developing intelligent,
+        sustainable design methods. Before NUS, I completed a Master's by
+        research at Tianjin University and a Bachelor's at Xiamen University,
+        with research experience spanning building-stock analysis, behavioural
+        computing, and human-computer interaction.
+      </p>
+    </section>
+
+    <!-- ========================================================
+         PUBLICATIONS
+         First-author work listed in full, plus the Master's thesis
+         (entry 07 — not one of the CV's 13 numbered publications,
+         so its meta-inline line has no "Ref." segment). Co-authored
+         work is kept in a collapsed <details> so it stays present
+         without competing for attention (DESIGN.md §2 / §7).
+         ======================================================== -->
+    <section id="publications" class="section">
+      <h2 class="section__heading"><span class="section__index">01</span> Selected Publications</h2>
+
+      <ol class="pub-list">
+
+        <li class="pub">
+          <span class="pub__index">01</span>
+          <div class="pub__body">
+            <h3 class="pub__title">Climate-Aware Adaptive Regeneration of Ageing Housing Stock: An Agent-Based Framework for Residential Layout Design and Optimization</h3>
+            <p class="meta-inline">2026 · Conference · CAADRIA 2026 · First Author · Ref. 06/13</p>
+            <p class="pub__authors">Yin Zhang, Frederick Chando Kim</p>
+            <figure class="pub__figures">
+              <img src="assets/cover.gif" alt="Animated sequence of the agent-based optimization: bubble-diagram layouts evolving toward Pareto-optimal floor plans across daylight autonomy, heating-load and cooling-load objectives." loading="lazy">
+              <figcaption>Animated multi-objective optimization sequence — sDA, heating load, cooling load.</figcaption>
+            </figure>
+          </div>
+        </li>
+
+        <li class="pub">
+          <span class="pub__index">02</span>
+          <div class="pub__body">
+            <h3 class="pub__title">Rural Residential Layout Generation and Evaluation: An Approach Based on the Wave Function Collapse Algorithm</h3>
+            <p class="meta-inline">2025 · Journal · International Journal of Architectural Computing · First Author · Ref. 02/13</p>
+            <p class="pub__authors">Yin Zhang, Zhen Xu, Hanlin Li, Ye Zhang, Rui Zhang, Zhigang Wang</p>
+            <figure class="pub__figures">
+              <img src="assets/research02.png" alt="Isometric renders of generated rural residential layouts paired with per-room spatial-quality scores (S) used to evaluate each Wave Function Collapse output." loading="lazy">
+              <figcaption>Generated layout variants with their evaluation scores (S).</figcaption>
+            </figure>
+          </div>
+        </li>
+
+        <li class="pub">
+          <span class="pub__index">03</span>
+          <div class="pub__body">
+            <h3 class="pub__title">Study on Generative Design Method of Fujian Province Traditional Courtyard Dwellings Based on Shape Grammar</h3>
+            <p class="meta-inline">2024 · Journal · New Architecture, 42(6): 126–131 · First Author · Ref. 04/13</p>
+            <p class="pub__authors">Yin Zhang, Hanlin Li, Zhigang Wang, Xinyu Li, Zhen Xu</p>
+            <figure class="pub__figures">
+              <img src="assets/research03.png" alt="Shape-grammar rule combinations (SG) generating variant roof forms for Fujian traditional courtyard dwellings." loading="lazy">
+              <figcaption>Roof-form variants generated by shape-grammar rule combinations.</figcaption>
+            </figure>
+          </div>
+        </li>
+
+        <li class="pub">
+          <span class="pub__index">04</span>
+          <div class="pub__body">
+            <h3 class="pub__title">Rural Residential Layout Generation Based on Wave Function Collapse Algorithms</h3>
+            <p class="meta-inline">2024 · Conference · Computational Design Symposium (CDAC) 2024 · First Author · Ref. 09/13</p>
+            <p class="pub__authors">Yin Zhang, Hanlin Li, Zhen Xu</p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <span class="pub__index">05</span>
+          <div class="pub__body">
+            <h3 class="pub__title">Urban Block Generation Based on Rule-Based Methods</h3>
+            <p class="meta-inline">2024 · Conference · Chinese Conference on Digital Technology in Architecture Teaching and Research · First Author · Ref. 10/13</p>
+            <p class="pub__authors">Yin Zhang, Hanlin Li, Zhen Xu</p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <span class="pub__index">06</span>
+          <div class="pub__body">
+            <h3 class="pub__title">Study on Generative Design Method of Fujian Province Traditional Courtyard Dwellings Based on Shape Grammar</h3>
+            <p class="meta-inline">2023 · Conference (Presentation) · 28th Annual Academic Conference of Chinese Residential Architecture · First Author · Ref. 11/13</p>
+            <p class="pub__authors">Yin Zhang, Hanlin Li, Zhen Xu</p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <span class="pub__index">07</span>
+          <div class="pub__body">
+            <h3 class="pub__title">Urban Block Generation and Optimization Method Based on Deep Reinforcement Learning</h3>
+            <p class="meta-inline">2025 · Master's Thesis · Tianjin University · Author</p>
+            <p class="pub__authors">Yin Zhang — Supervised by Prof. Zhen Xu</p>
+            <figure class="pub__figures">
+              <img src="assets/research05.png" alt="Reinforcement-learning pipeline for urban block generation: an agent-environment training loop developed in PyCharm, coupled with a Rhino and Grasshopper simulation environment." loading="lazy">
+              <figcaption>Agent–environment training loop (PyCharm) and Rhino/Grasshopper simulation environment.</figcaption>
+            </figure>
+          </div>
+        </li>
+
+      </ol>
+
+      <details class="pub-more">
+        <summary>Additional publications (co-authored) — 7</summary>
+        <ul class="pub-more__list">
+          <li><span class="meta-inline">2025 · Journal · Sustainable Cities and Society</span> AI-Driven Urban Planning Optimization: A Graph Neural Network and Genetic Algorithm Framework for Tackling Peak-Hour Challenges — Jianyi Li, Yin Zhang, Shuo Yu, Haochen Qin, Zhen Xu</li>
+          <li><span class="meta-inline">2025 · Journal · IJAC</span> Generation of Building Volumes in Urban Neighborhoods Using an Integrated CGAN and DDPM Network Model — Chengyuan Li, Qingpeng Li, Yin Zhang, Jian Liu, Zhen Xu</li>
+          <li><span class="meta-inline">2023 · Journal · China Cultural Heritage</span> <a href="https://doi.org/10.3969/j.issn.1672-7819.2023.05.004" target="_blank" rel="noopener">Exploring Methods for the Living Preservation of Rural Architectural Heritage</a> — Zhigang Wang, Yin Zhang</li>
+          <li><span class="meta-inline">2025 · Conference · CAADRIA 2025</span> A Model-Based Location Optimising Approach: Spatio-Temporal Exploration of Effective Concrete Recycling Infrastructure Site Selection — Han Li, Yin Zhang, Qianqian Li, Xing Tong, Haoyang He, Wanyu Pei, Shuyang Li, Rudi Stouffs</li>
+          <li><span class="meta-inline">2025 · Conference · CAADRIA 2025</span> From Morphogenesis to Architecture: The Comprehensive Application of Data-Driven Morphogenetic Algorithm Models in Architectural Design — Chengyuan Li, Ye Zhang, Yin Zhang, Yuxiao Ren, Zhen Xu</li>
+          <li><span class="meta-inline">2022 · Book chapter · Springer Tracts in Civil Engineering</span> Bamboo Field, 2019 International Bamboo Construction Competition — Qing Gong, Yin Zhang, Ruonan Qin, Kewei Liu</li>
+          <li><span class="meta-inline">2021 · Conference</span> Study on Energy-Saving Thermal Environment of Residential Envelope Reconstruction Based on Ecotect — Yin Zhang</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ========================================================
+         RESEARCH THREADS
+         ======================================================== -->
+    <section id="research" class="section">
+      <h2 class="section__heading"><span class="section__index">02</span> Research Threads</h2>
+
+      <ul class="thread-list">
+        <li class="thread">
+          <p class="meta-inline">2025 · CAADRIA 2026 / ETH Zurich · Collaborator</p>
+          <h3 class="thread__title">Co-Authoring Timber: Humans, Algorithms, and Robots</h3>
+          <p class="thread__detail">Supervised by Chen Kasirer at the Chair of Architecture and Digital Fabrication, ETH Zurich.</p>
+        </li>
+        <li class="thread">
+          <p class="meta-inline">2025 · AI4CITIES 2025 · Collaborator</p>
+          <h3 class="thread__title">HAI: Sympathetic Field — A Data-Driven Interactive Model for Public Space</h3>
+          <p class="thread__detail">Supervised by Assoc. Prof. Yin Li, Asst. Prof. Yan Chao, and Asst. Prof. Gan Wei.</p>
+        </li>
+        <li class="thread">
+          <p class="meta-inline">2024 · DigitalFUTURES 2024 · Collaborator</p>
+          <h3 class="thread__title">Urban Stock Estimation Using Machine Learning</h3>
+          <p class="thread__detail">Supervised by Prof. Rudi Stouffs, Dr. Wanyu Pei, and Shuyang Li.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========================================================
+         BUILT & EXHIBITION
+         Secondary evidence of design practice — Architecture/
+         Minimal influence (DESIGN.md §4): looser rhythm and
+         generous margins than the citation-style Publications /
+         Research Threads lists above. No project photos exist yet
+         in assets/, so this stays text-led with clearly labelled
+         placeholders for images.
+         ======================================================== -->
+    <section id="practice" class="section section--practice">
+      <h2 class="section__heading"><span class="section__index">03</span> Built &amp; Exhibition</h2>
+
+      <ul class="practice-list">
+        <li class="practice">
+          <p class="meta-inline">Nov 2025 · Singapore Design Week · Exhibition Committee Member</p>
+          <h3 class="practice__title">Made in Singapore — Architecture's Communities</h3>
+          <p class="practice__detail">Exhibition Committee Member, Department of Architecture, National University of Singapore.</p>
+          <p class="practice__placeholder">[ image placeholder — add to assets/ ]</p>
+        </li>
+        <li class="practice">
+          <p class="meta-inline">Dec 2025 · Melaka, Malaysia · Exhibition Assistant</p>
+          <h3 class="practice__title">Roots &amp; Roofs: Grounded Futures</h3>
+          <p class="practice__detail">Assisted with the exhibition and participated in roundtables, workshops, and guided tours.</p>
+          <p class="practice__placeholder">[ image placeholder — add to assets/ ]</p>
+        </li>
+        <li class="practice">
+          <p class="meta-inline">Jul 2022–Jun 2025 · Tonghua, China · Core Member, Built</p>
+          <h3 class="practice__title">China Resources Tonghua Hope Town Design</h3>
+          <p class="practice__detail">Built. Contributed to concept development, design development, and construction drawing.</p>
+          <p class="practice__placeholder">[ image placeholder — add to assets/ ]</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========================================================
+         PROFILE / FOOTER CONTENT
+         Education, honours and skills — present but kept visually
+         quiet, per DESIGN.md §7 ("what should remain visually
+         quiet"). Contact links live under the bio in ABOUT instead
+         of here, closer to the introduction.
+         ======================================================== -->
+    <section id="profile" class="section section--quiet">
+      <h2 class="section__heading"><span class="section__index">04</span> Profile</h2>
+
+      <div class="profile-grid">
+        <div class="profile-block">
+          <h3 class="profile-block__heading">Education</h3>
+          <ul class="quiet-list">
+            <li><span class="meta-inline">2025–2029 (expected)</span> PhD, Department of Architecture, National University of Singapore — Supervisors: Prof. Rudi Stouffs, Prof. Frederick Chando Kim</li>
+            <li><span class="meta-inline">2022–2025</span> Master of Architecture, Digital Design Institute, Tianjin University — Supervisor: Prof. Zhen Xu</li>
+            <li><span class="meta-inline">2017–2022</span> Bachelor's Degree in Architecture, Xiamen University</li>
+          </ul>
+        </div>
+
+        <div class="profile-block">
+          <h3 class="profile-block__heading">Honours</h3>
+          <ul class="quiet-list">
+            <li><span class="meta-inline">2025</span> Outstanding Master's Thesis, Tianjin University</li>
+            <li><span class="meta-inline">2024</span> National Scholarship for Graduate Students (Top 0.4%)</li>
+            <li><span class="meta-inline">2022</span> Outstanding Graduate, Xiamen University</li>
+          </ul>
+        </div>
+
+        <div class="profile-block">
+          <h3 class="profile-block__heading">Teaching</h3>
+          <ul class="quiet-list">
+            <li><span class="meta-inline">2025</span> Teaching Assistant, CDE2212 AI for Design, National University of Singapore</li>
+            <li><span class="meta-inline">2025</span> Teaching Assistant, AR5959D Made in Singapore II, National University of Singapore</li>
+          </ul>
+        </div>
+
+        <div class="profile-block">
+          <h3 class="profile-block__heading">Tools &amp; Methods</h3>
+          <ul class="tag-list">
+            <li>PyTorch</li>
+            <li>TensorFlow</li>
+            <li>Python</li>
+            <li>Graph Neural Networks</li>
+            <li>Reinforcement Learning</li>
+            <li>Shape Grammar</li>
+            <li>Cellular Automata</li>
+            <li>Multi-Agent Systems</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer class="site-footer">
+  <p>Yin Zhang — Department of Architecture, National University of Singapore. Updated 2026.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

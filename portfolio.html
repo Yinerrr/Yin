@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Architectural portfolio of Yin Zhang.">
+  <title>Portfolio | Yin Zhang</title>
+  <link rel="icon" type="image/png" href="assets/sunflower-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="portfolio-page">
+  <a class="skip-link" href="#portfolio-reader">Skip to portfolio</a>
+  <header class="site-header">
+    <a class="site-header__label" href="index.html" aria-label="Yin Zhang home">Yin Zhang</a>
+    <nav class="site-header__nav" aria-label="Page navigation">
+      <a href="index.html#about-me">About Me</a>
+      <a href="publications.html">Projects</a>
+    </nav>
+  </header>
+
+  <main id="portfolio-reader" class="portfolio-reader" data-total-pages="24">
+    <div class="portfolio-stage">
+      <button class="portfolio-control portfolio-control--prev" type="button" aria-label="Previous page">←</button>
+      <div class="portfolio-page-wrap" aria-live="polite">
+        <img id="portfolio-image" class="portfolio-image" src="assets/portfolio-pages/page-01.jpg" width="2400" height="1697" alt="Yin Zhang architectural portfolio, page 1 of 24">
+      </div>
+      <button class="portfolio-control portfolio-control--next" type="button" aria-label="Next page">→</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="portfolio.js"></script>
+</body>
+</html>

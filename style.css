@@ -22,7 +22,7 @@
    else on the page. Change these to restyle the whole site.
    ------------------------------------------------------------------ */
 :root {
-  --bg: #fafafa;
+  --bg: #ffffff;
   --ink: #111111;
   --ink-quiet: #555555;
   --line: #dcdcdc;
@@ -154,10 +154,10 @@ h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.01em; }
   flex-wrap: wrap;
   gap: 0.75rem;
   padding: 1.25rem var(--gutter);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 0;
   position: sticky;
   top: 0;
-  background: var(--bg);
+  background: var(--accent);
   z-index: 10;
 }
 
@@ -166,24 +166,28 @@ h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.01em; }
   font-size: 1.08rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--accent);
+  color: #ffffff;
   text-decoration: none;
 }
-.site-header__label:hover { color: var(--accent); }
+.site-header__label:hover { color: #ffffff; opacity: 0.78; }
 
 .site-header__nav { display: flex; gap: 1.5rem; margin-left: auto; }
 
 .site-header__nav a {
   font-size: 0.9rem;
   text-decoration: none;
-  color: var(--ink-quiet);
+  color: #ffffff;
 }
 .site-header__nav a:hover {
-  color: var(--accent);
+  color: #ffffff;
+  opacity: 0.78;
   text-decoration: none;
 }
 .site-header__nav a:focus-visible,
-.site-header__label:focus-visible,
+.site-header__label:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
 .hero__links a:focus-visible,
 .pub__title a:focus-visible {
   outline: 2px solid var(--ink);
@@ -194,7 +198,7 @@ h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.01em; }
    currently reading — real wayfinding information, not a
    decorative highlight. */
 .site-header__nav a.is-active {
-  color: var(--accent);
+  color: #ffffff;
   text-decoration: none;
 }
 
@@ -440,7 +444,7 @@ main {
 
 .publications-page .site-header {
   padding-inline: clamp(0.5rem, 1vw, 1rem);
-  background: #ffffff;
+  background: var(--accent);
 }
 
 .publications-page { background: #ffffff; }
@@ -452,7 +456,7 @@ main {
   background: #ffffff;
 }
 .portfolio-page .attraction-field { display: none; }
-.portfolio-page .site-header { background: #ffffff; }
+.portfolio-page .site-header { background: var(--accent); }
 
 .portfolio-reader {
   width: 100%;
